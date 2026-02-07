@@ -1,0 +1,20 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html, body, #__next {
+  height: 100%;
+}
+
+body {
+  @apply bg-white text-gray-900;
+}
+
+/* simple olive brand styles */
+.btn-olive {
+  @apply bg-olive-500 text-white px-3 py-1 rounded-md;
+}
+
+.fixed-navbar-spacer {
+  height: 64px; /* same as navbar height */
+}

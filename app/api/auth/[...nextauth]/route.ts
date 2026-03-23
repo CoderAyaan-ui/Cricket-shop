@@ -1,8 +1,8 @@
 import NextAuth from 'next-auth'
 import CredentialsProvider from 'next-auth/providers/credentials'
-import { verifyUser } from '../../../lib/users'
+import { verifyUser } from '../../../../lib/users'
 
-export default NextAuth({
+export const { handlers, auth, signIn, signOut } = NextAuth({
   session: { strategy: 'jwt' },
   providers: [
     CredentialsProvider({
@@ -49,3 +49,7 @@ export default NextAuth({
   },
   secret: process.env.NEXTAUTH_SECRET || 'fallback-secret-for-testing'
 })
+
+// Export handlers for Next.js App Router
+export const GET = handlers.GET
+export const POST = handlers.POST

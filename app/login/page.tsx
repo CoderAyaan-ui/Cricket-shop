@@ -12,7 +12,12 @@ export default function LoginPage() {
     e.preventDefault()
 
     // Direct authentication without existence check
-    const res = await signIn('credentials', { redirect: false, email, password })
+    const res = await signIn('credentials', { 
+      email, 
+      password,
+      redirect: false 
+    })
+    
     if (res?.ok) {
       alert('Login successful!')
       router.push('/')

@@ -1,7 +1,6 @@
 import './globals.css'
 import { ReactNode } from 'react'
-import NavBar from '../components/NavBar'
-import { CartProvider } from '../context/CartContext'
+import Providers from '../components/Providers'
 
 export const metadata = {
   title: 'Cricket Shop',
@@ -12,11 +11,9 @@ export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="en">
       <body>
-        <CartProvider>
-          <NavBar />
-          <div className="fixed-navbar-spacer" />
-          <main className="max-w-6xl mx-auto p-4">{children}</main>
-        </CartProvider>
+        <Providers>
+          {children}
+        </Providers>
       </body>
     </html>
   )

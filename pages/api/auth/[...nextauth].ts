@@ -1,7 +1,6 @@
 import NextAuth from 'next-auth'
 import CredentialsProvider from 'next-auth/providers/credentials'
-import { prisma } from '../../../lib/prisma'
-import { verifyPassword } from '../../../utils/hash'
+import { verifyUser } from '../../../lib/users'
 
 export default NextAuth({
   session: { strategy: 'jwt' },
@@ -13,12 +12,28 @@ export default NextAuth({
         password: { label: 'Password', type: 'password' }
       },
       async authorize(credentials) {
-        if (!credentials) return null
-        const user = await prisma.user.findUnique({ where: { email: credentials.email } })
-        if (!user) return null
-        const ok = await verifyPassword(credentials.password, user.password)
-        if (!ok) return null
-        return { id: user.id, email: user.email, name: user.name }
+        console.log('Login attempt:', { email: credentials?.email })
+        
+        if (!credentials?.email || !credentials?.password) {
+          console.log('Missing credentials')
+          return null
+        }
+        
+        // Find and verify user in our simple storage
+        const user = verifyUser(credentials.email, credentials.password)
+        console.log('User found:', !!user, user?.email)
+        
+        if (!user) {
+          console.log('Authentication failed')
+          return null
+        }
+        
+        console.log('Authentication successful')
+        return { 
+          id: user.id, 
+          email: user.email, 
+          name: user.name 
+        }
       }
     })
   ],
@@ -32,5 +47,5 @@ export default NextAuth({
       return session
     }
   },
-  secret: process.env.NEXTAUTH_SECRET
+  secret: process.env.NEXTAUTH_SECRET || 'fallback-secret-for-testing'
 })

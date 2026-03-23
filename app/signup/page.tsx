@@ -15,7 +15,7 @@ export default function SignupPage() {
     setError(null)
     setLoading(true)
     try {
-      const res = await fetch('/api/auth/signup', {
+      const res = await fetch('/api/auth/signup-simple', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ email, password, name })
@@ -23,6 +23,7 @@ export default function SignupPage() {
       const body = await res.json().catch(() => ({}))
       console.log('signup response', res.status, body)
       if (res.status === 201) {
+        alert('Account created successfully! Please login.')
         router.push('/login')
       } else {
         setError(body?.error || 'Signup failed')

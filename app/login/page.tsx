@@ -11,23 +11,15 @@ export default function LoginPage() {
   async function handle(e: any) {
     e.preventDefault()
 
-    // Check whether user exists; if not, redirect to signup
-    try {
-      const check = await fetch(`/api/auth/exists?email=${encodeURIComponent(email)}`)
-      if (check.ok) {
-        const json = await check.json()
-        if (!json.exists) {
-          router.push('/signup')
-          return
-        }
-      }
-    } catch (err) {
-      console.error('exists check failed', err)
-    }
-
+    // Direct authentication without existence check
     const res = await signIn('credentials', { redirect: false, email, password })
-    if (res?.ok) router.push('/')
-    else alert('Login failed — check credentials or sign up')
+    if (res?.ok) {
+      alert('Login successful!')
+      router.push('/')
+    }
+    else {
+      alert('Login failed — check credentials or sign up first')
+    }
   }
 
   return (
